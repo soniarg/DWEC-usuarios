@@ -1,0 +1,42 @@
+### Registro de usuario normal
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "user",
+  "password": "user",
+  "role": "user"
+}
+
+### Registro de usuario admin
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "admin",
+  "password": "admin",
+  "role": "admin"
+}
+
+### Login usuario normal
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "name": "user",
+  "password": "user"
+}
+
+### Login usuario admin
+POST http://localhost:3000/login
+Content-Type: application/json
+
+{
+  "name": "admin",
+  "password": "admin"
+}
+
+### Obtener lista de usuarios (con token de admin)
+GET http://localhost:3000/api/users
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoidXNlcjEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjQxNTMwNDYsImV4cCI6MTc2NDE1NjY0Nn0.9PenyMFz2p1gX_-lZhwOOERelKB5oEExC58XqU05ZTk
+
