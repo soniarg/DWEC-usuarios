@@ -1,11 +1,15 @@
-import mysql from 'mysql2/promise';
+const mysql = require('mysql2');
 
-
-const connection = await mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    database: 'users',
-    password: 'root'
+const connection = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: 'root',
+  database: 'gestio_tasques_db'
 });
 
-export default connection
+connection.connect(error => {
+  if (error) throw error;
+  console.log("✅ Conectado a la Base de Datos");
+});
+
+module.exports = connection;
